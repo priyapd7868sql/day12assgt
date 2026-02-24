@@ -1,0 +1,66 @@
+       driver.get()                                             driver.navigate()
+opens a specific URL in a browser                         It provides advanced browser navigation options
+when simply opening a webpage,                            when testing browser history behaviour(back/forward/refresh),we can use
+we can use driver.get()                                   driver.navigate()
+it cannot have navigation
+options like back,forward or refresh                    it can go back,forward or refresh
+Example:                                                Example:
+driver.get("https://google.com");                       driver.navigate().to("https://google.com");
+                                                         driver.navigate().back();
+                                                         driver.navigate().refresh();
+
+
+
+package my.project;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Passorfail {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		 WebDriver driver = new ChromeDriver();
+		 driver.get("https://www.google.com");
+		 String expectedTitle = "Google";
+		 String actualTitle = driver.getTitle();
+		  if (actualTitle.equals(expectedTitle)) {
+	            System.out.println("PASS - Website landed successfully");
+	        } else {
+	            System.out.println("FAIL - Website did not land successfully");
+	            System.out.println("Expected: " + expectedTitle);
+	            System.out.println("Actual: " + actualTitle);
+	            driver.quit();
+	        }
+	    
+	        }
+PASS - Website landed successfully
+
+
+
+package my.project;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Demoblazenexussearch {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		  driver.get("https://www.demoblaze.com/");
+		  String pageSource = driver.getPageSource();
+		  if (pageSource.contains("Nexus 6")) {
+	            System.out.println("PASS - 'Nexus 6' is present on the page");
+	        } else {
+	            System.out.println("FAIL - 'Nexus 6' is NOT present on the page");
+	        }
+		  driver.quit();
+	}
+
+}
+FAIL - 'Nexus 6' is NOT present on the page
+
+
+
+	}
